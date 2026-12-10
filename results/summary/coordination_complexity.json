@@ -1,0 +1,23 @@
+[
+  "\\begin{table}[htbp]",
+  "\\centering",
+  "\\caption{Second-stage structural lower bounds, coordination algorithms, and total complexity of joint decomposition for the three feasible sets at $k=2$.}",
+  "\\label{tab:oracles}",
+  "\\setlength{\\tabcolsep}{3pt}",
+  "\\footnotesize",
+  "\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}l l c l c c@{}}",
+  "\\toprule",
+  " & \\multicolumn{2}{c}{Structural lower bound $L_w^{\\mathrm{str}}$} & \\multicolumn{2}{c}{Coordination solve} & Joint decomposition \\\\",
+  "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}",
+  "Feasible set & Form & Time per call & Method & Time per call & Total complexity \\\\",
+  "\\midrule",
+  "Selection $\\X_{\\mathrm{sel}}$ & $L_w^{\\mathrm{sep}}$ (order statistics) & $O(n)^\\ast$ & 2D dual and circulation & $O(n\\log n)$ & $O(q^2 n\\log n)$ \\\\",
+  "Series-parallel path $\\X_{\\mathrm{sp}}$ & $L_w^{\\mathrm{sep}}$ (tree recursion) & $O(m)$ & Joint tree DP & $O(m)$ & $O(q^2 m)$ \\\\",
+  "Minimum knapsack $\\X_{\\mathrm{kp}}$ & $\\max\\{\\underline\\nu,L_w^{\\mathrm{sep\\text{-}LP}}\\}$ & $O(n\\log n)$ & Compact MILP \\eqref{eq:kp_coord_milp} & NP-hard & At most $O(q^2)$ MILPs \\\\",
+  "\\bottomrule",
+  "\\end{tabular*}",
+  "",
+  "\\vspace{0.35em}",
+  "\\parbox{\\textwidth}{\\scriptsize\\raggedright $\\ast$ denotes expected linear time, with worst-case time $O(n\\log n)$. The total worst-case runtimes for cardinality-constrained selection and series-parallel shortest path are bounded by $O(n^3\\log n)$ and $O(m^3)$, respectively. The minimum knapsack MILP shares its constraint matrix across candidates and uses an objective cutoff.}",
+  "\\end{table}"
+]

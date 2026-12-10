@@ -1,0 +1,9 @@
+{
+  "id": "smoke_selection",
+  "problem_type": "selection",
+  "n": 8,
+  "p": 3,
+  "Gamma": 2.0,
+  "c": [1, 2, 4, 6, 8, 11, 13, 17],
+  "d": [9, 7, 5, 3, 2, 1, 4, 6]
+}

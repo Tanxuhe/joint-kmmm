@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "joint-kmmm"
+version = "0.1.0"
+description = "Exact min-max-min robust combinatorial optimization under budgeted uncertainty"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24,<3", "psutil>=5.9,<8"]
+license = {file = "LICENSE"}
+readme = "README.md"
+
+[project.optional-dependencies]
+test = ["pytest>=8.4,<9"]
+figures = ["matplotlib>=3.8,<4"]
+solver = ["cplex==22.2.0.1"]
+
+[project.scripts]
+joint-kmmm = "joint_kmmm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

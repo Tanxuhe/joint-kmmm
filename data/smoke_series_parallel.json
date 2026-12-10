@@ -1,0 +1,24 @@
+{
+  "id": "smoke_series_parallel",
+  "problem_type": "series_parallel_path",
+  "Gamma": 1.0,
+  "c": [2, 5, 3, 4, 8, 6],
+  "d": [3, 1, 6, 2, 4, 2],
+  "sp_tree": {
+    "type": "parallel",
+    "children": [
+      {"type": "series", "children": [
+        {"type": "edge", "edge": 0},
+        {"type": "edge", "edge": 1}
+      ]},
+      {"type": "series", "children": [
+        {"type": "edge", "edge": 2},
+        {"type": "edge", "edge": 3}
+      ]},
+      {"type": "series", "children": [
+        {"type": "edge", "edge": 4},
+        {"type": "edge", "edge": 5}
+      ]}
+    ]
+  }
+}
