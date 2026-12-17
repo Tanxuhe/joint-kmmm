@@ -495,7 +495,7 @@ def test_all_seven_algorithms_and_curve_manifest_schema_on_min_knapsack(tmp_path
     opt_vals.append(float(evaluate_curve(curve_rec, 3)))
     assert max(opt_vals) - min(opt_vals) < 1e-6
     assert by_label["aps22_h"]["upper_bound"] >= min(opt_vals) - 1e-6
-    # Verify peer-audit fixes:
+    # Verify regression invariants:
     # (1) BB lower_bound never exceeds exact optimum of its returned policy.
     from joint_kmmm.model import Instance
     from joint_kmmm.robust import robust_value

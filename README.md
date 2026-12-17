@@ -2,25 +2,6 @@
 
 Research code from the joint-kmmm authors, distributed under the MIT License.
 
-## Cite
-
-Paper DOI: `10.1287/ijoc.XXXX.YYYY` (placeholder pending assignment).
-
-Code DOI: `10.1287/ijoc.XXXX.YYYY.cd` (placeholder pending assignment).
-
-~~~bibtex
-@misc{JointKMMMCode,
-  author    = {Author Name},
-  title     = {Joint Parameter Decomposition and Exact Algorithms for
-               Min--Max--Min Robust Combinatorial Optimization under
-               Budgeted Uncertainty},
-  publisher = {INFORMS Journal on Computing},
-  year      = {YYYY},
-  doi       = {10.1287/ijoc.XXXX.YYYY.cd},
-  note      = {Available for download at https://github.com/INFORMSJoC/XXXX.YYYY}
-}
-~~~
-
 ## Description
 
 This repository implements joint hyperplane-arrangement decomposition for
@@ -100,13 +81,13 @@ written under `artifacts/experiments/` by default.
 | Table 3 (large-scale comparison) | `python scripts/run_experiments.py large_scale` |
 | Table 4 (screening ablation) | `python scripts/run_experiments.py ablation` |
 | Table 5 (complete budget-response curves) | `python scripts/run_experiments.py complete_curves` |
-| Table 6 (circulation bounds) | Analytical table included in the asset inputs |
-| Table 7 and Figure 3 (large deviation diversity) | `python scripts/run_experiments.py large_q` |
+| Appendix table (circulation bounds) | Analytical table included in the asset inputs |
+| Appendix table and Figure 3 (large deviation diversity) | `python scripts/run_experiments.py large_q` |
 | Figure 4 (budget sensitivity) | `python scripts/run_experiments.py budget_sensitivity` |
 | Figure 5 (correlation and topology) | `python scripts/run_experiments.py sensitivity` |
 | Figure 6 (parallel scaling) | `python scripts/run_experiments.py parallel_scaling --cpu-affinity CORE_IDS` |
 | Figure 7 (representative curves and budget checks) | `python scripts/run_experiments.py complete_curves` and `python scripts/run_experiments.py curve_breakeven --cpu-affinity CORE_IDS` |
-| Table 8 (peak memory) | Aggregates the experiments listed above |
+| Appendix table (peak memory) | Aggregates the experiments listed above |
 
 Replace `CORE_IDS` with the comma-separated logical CPU IDs corresponding to
 the performance cores on your machine. Keep the affinity set fixed across the
@@ -120,6 +101,6 @@ assets are the frozen measurements in `results/summary/`.
 python scripts/reproduce_assets.py --output-dir artifacts/paper
 ~~~
 
-This command recreates Tables 1-8 and Figures 3-7 from the bundled summaries
+This command recreates all paper tables (main and appendix) and Figures 3-7 from the bundled summaries
 and Figure 7 curve values. It runs without CPLEX and without executing the full
 benchmark matrix.

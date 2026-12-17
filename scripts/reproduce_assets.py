@@ -554,7 +554,7 @@ def build_fig05(
     ]
 
     cmap = mcolors.LinearSegmentedColormap.from_list(
-        "ijoc_heat_mono",
+        "heatmap_mono",
         ["#EDF5FA", "#B8D9EA", "#E9CA82", "#D97F3A", "#A62626"],
     )
     vmin, vmax = math.log10(0.06), math.log10(300.0)
