@@ -338,7 +338,7 @@ def build_fig03(large_q: list[dict], counted_candidates: int, output_dir: Path) 
     ax2.set_ylim(0.50, 700)
     ax2.set_xlabel(r"Distinct deviations $q$")
     ax2.set_ylabel("Mean wall time (s)")
-    ax2.set_title(r"(b) Runtime scaling ($n=m=1000$, 4 cores)", pad=6)
+    ax2.set_title(r"(b) Runtime scaling ($n=m=1{,}000$, 4 cores)", pad=6)
     ax2.grid(True, which="major", ls=":", alpha=0.45, color="#BDBDBD")
     ax2.legend(
         loc="lower right",
@@ -372,13 +372,13 @@ def build_fig04(budget_sensitivity: list[dict], output_dir: Path) -> None:
             "series_parallel_path",
             [0.1, 0.25, 0.5, 0.75, 1.0],
             r"Budget ratio $\Gamma / \ell_{\mathrm{nom}}$",
-            "(b) Series-Parallel SP ($m=80$)",
+            "(b) SP ($m=80$)",
         ),
         (
             "min_knapsack",
             [1.0, 3.0, 6.0, 10.0, 15.0],
             r"Uncertainty budget $\Gamma$",
-            "(c) Min-Knapsack ($n=50$)",
+            "(c) Min-KP ($n=50$)",
         ),
     ]
     styles = {
@@ -525,7 +525,7 @@ def build_fig05(
             ],
         ),
         (
-            "(b) Min-Knapsack correlation ($n=50,\\ \\Gamma=6$)",
+            "(b) Min-KP correlation ($n=50,\\ \\Gamma=6$)",
             b_map,
             [
                 ("knapsack_iid_n50", "IID"),
@@ -758,11 +758,11 @@ def build_fig06(parallel_scaling: list[dict], output_dir: Path) -> dict:
             [
                 ("selection_iid_n400", "$n=400$", *s_lo),
                 ("selection_iid_n800", "$n=800$", *s_mid),
-                ("selection_iid_n1600", "$n=1600$", *s_hi),
+                ("selection_iid_n1600", "$n=1{,}600$", *s_hi),
             ],
         ),
         (
-            "(b) Min-Knapsack (IID)",
+            "(b) Min-KP (IID)",
             [
                 ("knapsack_iid_n400", "$n=400$", *s_lo),
                 ("knapsack_iid_n600", "$n=600$", *s_mid),
@@ -770,11 +770,11 @@ def build_fig06(parallel_scaling: list[dict], output_dir: Path) -> dict:
             ],
         ),
         (
-            "(c) Series-Parallel SP (Prop.)",
+            "(c) SP (Prop.)",
             [
                 ("sp_proportional_random_sp_m400", "$m=400$", *s_lo),
                 ("sp_proportional_random_sp_m800", "$m=800$", *s_mid),
-                ("sp_proportional_random_sp_m1600", "$m=1600$", *s_hi),
+                ("sp_proportional_random_sp_m1600", "$m=1{,}600$", *s_hi),
             ],
         ),
     ]
@@ -999,11 +999,11 @@ def build_fig07(curves: dict, curve_breakeven: list[dict], output_dir: Path) -> 
         ax_reg.set_xlabel(r"Uncertainty budget $\Gamma$")
         if idx == 0:
             ax_reg.set_ylabel(
-                "Regimes", rotation=0, labelpad=20, va="center", fontsize=7.2
+                "Intervals", rotation=0, labelpad=20, va="center", fontsize=7.2
             )
 
         ax_reg.set_title(
-            f"{len(intervals)} merged regimes",
+            f"{len(intervals)} merged intervals",
             loc="right",
             fontsize=6.7,
             pad=2.0,
@@ -1031,10 +1031,10 @@ def build_fig07(curves: dict, curve_breakeven: list[dict], output_dir: Path) -> 
             facecolor="#DCDFE3",
             edgecolor="#999999",
             lw=0.5,
-            label="Single-policy regime",
+            label="Identical alternatives",
         ),
         mpatches.Patch(
-            facecolor="#2B6DA8", edgecolor="white", lw=0.5, label="2-policy regimes"
+            facecolor="#2B6DA8", edgecolor="white", lw=0.5, label="Distinct pairs"
         ),
     ]
     fig.legend(
